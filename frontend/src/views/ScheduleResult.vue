@@ -3,10 +3,10 @@
     <el-table :data="results" border stripe v-loading="loading" :span-method="spanMethod"
       max-height="calc(100vh - 215px)">
       <el-table-column prop="schedule_date" label="排产日期" width="110" fixed="left" align="center" />
-      <el-table-column prop="customer_pn" label="客户PN" width="140" fixed="left" align="center" />
-      <el-table-column prop="material_no" label="料号" width="140" align="center" />
-      <el-table-column prop="line" label="线体" width="100" align="center" />
-      <el-table-column prop="line_initial_hours" label="线体初始可用时长(h)" width="140" align="center" />
+      <el-table-column prop="customer_pn" label="客户PN" width="130" fixed="left" align="center" />
+      <el-table-column prop="material_no" label="料号" width="130" align="center" />
+      <el-table-column prop="line" label="线体" width="90" align="center" />
+      <el-table-column prop="line_initial_hours" label="线体初始可用时长(h)" width="120" align="center" />
       <el-table-column prop="uph" label="UPH" width="80" align="center" />
       <el-table-column prop="labor" label="人力" width="60" align="center" />
       <el-table-column prop="require_qty" label="需求数量" width="100" align="center" />

@@ -31,9 +31,9 @@
       <el-table-column prop="change_times" label="换线次数" width="90" align="center" />
       <el-table-column prop="change_time_per" label="单次换线时间" width="120" align="center" />
       <el-table-column prop="maintenance_time" label="保养时间" width="100" align="center" />
-      <el-table-column prop="remark" label="备注" min-width="120" align="center" />
-      <el-table-column prop="created_at" label="创建时间" width="160" align="center" />
-      <el-table-column label="操作" width="150" fixed="right" align="center">
+      <el-table-column prop="creator" label="更新人" width="100" align="center" />
+      <el-table-column prop="created_at" label="创建时间" width="170" align="center" />
+      <el-table-column label="操作" width="100" fixed="right" align="center">
         <template #default="{row}">
           <el-button size="small" text type="primary" @click="openEdit(row)">编辑</el-button>
           <el-button size="small" text type="danger" @click="handleDelete(row.id)">删除</el-button>

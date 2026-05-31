@@ -3,13 +3,13 @@
     <el-table :data="items" border stripe v-loading="loading" :span-method="spanMethod"
       max-height="calc(100vh - 215px)">
       <el-table-column prop="project_team" label="项目组" width="75" fixed="left" align="center" />
-      <el-table-column prop="customer" label="客户" width="65" fixed="left" align="center" />
-      <el-table-column prop="project" label="项目" width="65" fixed="left" align="center" />
-      <el-table-column prop="model" label="型号" width="65" fixed="left" align="center" />
+      <el-table-column prop="customer" label="客户" width="70" fixed="left" align="center" />
+      <el-table-column prop="project" label="项目" width="70" fixed="left" align="center" />
+      <el-table-column prop="model" label="型号" width="70" fixed="left" align="center" />
       <el-table-column prop="customer_pn" label="客户PN" width="120" fixed="left" align="center" />
       <el-table-column prop="material_no" label="料号" width="130" align="center" />
-      <el-table-column prop="line" label="所排线体" width="95" align="center" />
-      <el-table-column v-for="m in months" :key="m" :label="m">
+      <el-table-column prop="line" label="所排线体" width="90" align="center" />
+      <el-table-column v-for="m in months" :key="m" :label="m" align="center">
         <el-table-column :label="'需求数量'" width="85" align="center">
           <template #default="{row}">{{ getVal(row, m, 'demand_qty') }}</template>
         </el-table-column>

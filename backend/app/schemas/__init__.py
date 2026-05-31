@@ -111,6 +111,7 @@ class ProductionDayCreate(BaseModel):
     month: int
     available_days: int
     work_hours: float = 8
+    efficiency_discount: float = 1.0
     remark: str = ""
 
 # ── Trial Line Change (Version) ──

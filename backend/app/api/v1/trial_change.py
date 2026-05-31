@@ -15,7 +15,7 @@ def _serialize(i):
         "trial_qty": i.trial_qty, "trial_time_per": i.trial_time_per or 0,
         "change_times": i.change_times, "change_time_per": i.change_time_per or 0,
         "maintenance_time": i.maintenance_time or 0,
-        "remark": i.remark,
+        "remark": i.remark, "creator": i.creator or "",
         "created_at": i.created_at.isoformat() if i.created_at else None,
     }
 

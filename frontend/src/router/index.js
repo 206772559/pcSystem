@@ -28,6 +28,8 @@ const routes = [
         ]
       },
       { path: 'users', name: 'Users', component: () => import('../views/UserManage.vue'), meta: { title: '用户管理', admin: true } },
+      { path: 'loading', name: 'Loading', component: () => import('../views/LoadingCalculation.vue'), meta: { title: 'Loading计算' } },
+      { path: 'schedule/loading', redirect: '/loading' },
       { path: 'config', name: 'Config', component: () => import('../views/SystemConfig.vue'), meta: { title: '系统配置', admin: true } },
     ],
   },

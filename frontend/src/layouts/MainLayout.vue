@@ -24,6 +24,7 @@
         <el-menu-item index="/demands"><el-icon><Upload /></el-icon> 需求导入</el-menu-item>
         <el-menu-item index="/demand-summary"><el-icon><DataBoard /></el-icon> 基础数据汇总</el-menu-item>
         <el-menu-item index="/schedule/demand"><el-icon><DataAnalysis /></el-icon> 排产结果</el-menu-item>
+        <el-menu-item index="/loading"><el-icon><DataAnalysis /></el-icon> Loading计算</el-menu-item>
         <template v-if="isAdmin">
           <el-menu-item index="/users"><el-icon><User /></el-icon> 用户管理</el-menu-item>
           <el-menu-item index="/config"><el-icon><Setting /></el-icon> 系统配置</el-menu-item>

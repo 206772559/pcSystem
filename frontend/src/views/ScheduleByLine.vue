@@ -4,15 +4,15 @@
       max-height="calc(100vh - 215px)">
       <el-table-column prop="schedule_date" label="日期" width="110" fixed="left" align="center" />
       <el-table-column prop="line" label="线体" width="100" fixed="left" align="center" />
-      <el-table-column prop="line_initial_hours" label="线体初始可用时长(h)" width="140" align="center" />
+      <el-table-column prop="line_initial_hours" label="线体初始可用时长(h)" width="120" align="center" />
       <el-table-column prop="labor" label="人力" width="60" align="center" />
-      <el-table-column prop="customer_pn" label="客户PN" width="150" align="center" />
-      <el-table-column prop="material_no" label="料号" width="150" align="center" />
+      <el-table-column prop="customer_pn" label="客户PN" width="130" align="center" />
+      <el-table-column prop="material_no" label="料号" width="130" align="center" />
       <el-table-column prop="uph" label="UPH" width="80" align="center" />
       <el-table-column prop="require_qty" label="需求数量" width="100" align="center" />
       <el-table-column prop="scheduled_qty" label="已排数量" width="90" align="center" />
       <el-table-column prop="unscheduled_qty" label="未排数量" width="90" align="center" />
-      <el-table-column label="线体剩余时间(h)" width="130" align="center">
+      <el-table-column label="线体剩余时间(h)" width="120" align="center">
         <template #default="{row}">
           <span>{{ row.line_remaining_hours }}</span>
         </template>

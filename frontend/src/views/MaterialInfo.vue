@@ -46,24 +46,23 @@
       <el-table-column label="人力" width="70" align="center">
         <template #default="{row}">{{ row.labor_per_line ?? '-' }}</template>
       </el-table-column>
-      <el-table-column label="UPH" width="90" align="center">
+      <el-table-column label="UPH" width="70" align="center">
         <template #default="{row}">{{ row.uph ?? '-' }}</template>
       </el-table-column>
-      <el-table-column label="标准工时" width="90" align="center">
+      <el-table-column label="标准工时" width="80" align="center">
         <template #default="{row}">{{ row.standard_hours ?? '-' }}</template>
       </el-table-column>
-      <el-table-column label="瓶颈工时" width="100" align="center">
+      <el-table-column label="瓶颈工时" width="85" align="center">
         <template #default="{row}">{{ row.bottleneck_hours ?? '-' }}</template>
       </el-table-column>
-      <el-table-column label="平衡率(%)" width="100" align="center">
+      <el-table-column label="平衡率(%)" width="85" align="center">
         <template #default="{row}">{{ row.balance_rate ?? '-' }}</template>
       </el-table-column>
-      <el-table-column prop="customer" label="客户" width="100" align="center" />
-      <el-table-column prop="project" label="项目" width="100" align="center" />
+      <el-table-column prop="customer" label="客户" width="80" align="center" />
+      <el-table-column prop="project" label="项目" width="80" align="center" />
       <el-table-column prop="model" label="型号" width="100" align="center" />
-      <el-table-column prop="remark" label="备注" min-width="150" align="center" />
-      <el-table-column prop="created_at" label="创建时间" width="160" align="center" />
-      <el-table-column label="操作" width="150" fixed="right" align="center">
+      <el-table-column prop="created_at" label="创建时间" width="155" align="center" />
+      <el-table-column label="操作" width="100" fixed="right" align="center">
         <template #default="{row}">
           <el-button size="small" text type="primary" @click="openDialog(row._material)">编辑</el-button>
           <el-button size="small" text type="danger" @click="handleDelete(row.id)">删除</el-button>
@@ -194,7 +193,7 @@ const flatList = computed(() => {
   return rows
 })
 
-const mergeCols = [1, 2, 10, 11, 12, 13, 14, 15] // 料号, 工段, 客户, 项目, 型号, 备注, 创建时间, 操作
+const mergeCols = [1, 2, 9, 10, 11, 12, 13]
 function spanMethod({ rowIndex, columnIndex }) {
   if (!mergeCols.includes(columnIndex)) return { rowspan: 1, colspan: 1 }
   const rows = flatList.value

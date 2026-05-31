@@ -54,20 +54,20 @@
 
     <!-- 数据表格 -->
     <el-table :data="list" border stripe v-loading="loading" @selection-change="onSelectionChange" max-height="calc(100vh - 300px)">
-      <el-table-column type="selection" width="45" />
-      <el-table-column prop="version" label="版本" width="140" />
-      <el-table-column prop="project_team" label="项目组" width="100" />
-      <el-table-column prop="customer" label="客户" width="100" />
-      <el-table-column prop="project" label="项目" width="100" />
-      <el-table-column prop="model" label="型号" width="100" />
-      <el-table-column prop="customer_pn" label="客户PN" width="120" />
-      <el-table-column v-for="dh in dateHeaders" :key="dh" :label="dh" width="130">
+      <el-table-column type="selection" width="45" align="center" />
+      <el-table-column prop="version" label="版本" width="100" fixed="left" align="center" />
+      <el-table-column prop="project_team" label="项目组" width="85" fixed="left" align="center" />
+      <el-table-column prop="customer" label="客户" width="85" fixed="left" align="center" />
+      <el-table-column prop="project" label="项目" width="85" fixed="left" align="center" />
+      <el-table-column prop="model" label="型号" width="110" fixed="left" align="center" />
+      <el-table-column prop="customer_pn" label="客户PN" width="150" fixed="left" align="center" />
+      <el-table-column v-for="dh in dateHeaders" :key="dh" :label="dh" width="110" align="center">
         <template #default="{row}">
           {{ getDateQty(row, dh) }}
         </template>
       </el-table-column>
-      <el-table-column prop="created_at" label="创建时间" width="160" />
-      <el-table-column label="操作" width="100" fixed="right">
+      <el-table-column prop="created_at" label="创建时间" width="155" align="center" />
+      <el-table-column label="操作" width="80" fixed="right" align="center">
         <template #default="{row}">
           <el-button size="small" text type="danger" @click="handleDelete(row.id)">删除</el-button>
         </template>

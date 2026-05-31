@@ -34,13 +34,13 @@
       <el-table-column prop="month" label="月份" width="80" align="center" />
       <el-table-column prop="available_days" label="可用天数" width="100" align="center" />
       <el-table-column prop="work_hours" label="日工作小时" width="110" align="center" />
+      <el-table-column prop="efficiency_discount" label="效率折扣" width="90" align="center" />
       <el-table-column prop="creator" label="创建人" width="100" align="center" />
-      <el-table-column prop="remark" label="备注" min-width="150" align="center" />
       <el-table-column prop="created_at" label="创建时间" width="160" align="center" />
-      <el-table-column label="操作" width="250" fixed="right" align="center">
+      <el-table-column label="操作" width="140" fixed="right" align="center">
         <template #default="{row}">
           <template v-if="row.version_status===1 && !showArchives">
-            <el-button size="small" text type="primary" @click="newVersion(row)">修改(新版本)</el-button>
+            <el-button size="small" text type="primary" @click="newVersion(row)">修改</el-button>
             <el-button size="small" text type="danger" @click="handleDelete(row.id)">删除</el-button>
           </template>
           <template v-if="row.version_status===0 && showArchives">
@@ -63,6 +63,9 @@
         <el-row :gutter="20">
           <el-col :span="12"><el-form-item label="可用天数"><el-input-number v-model="form.available_days" :min="1" :max="31" /></el-form-item></el-col>
           <el-col :span="12"><el-form-item label="日工作小时"><el-input-number v-model="form.work_hours" :min="1" :max="24" :precision="1" /></el-form-item></el-col>
+        </el-row>
+        <el-row :gutter="20">
+          <el-col :span="12"><el-form-item label="效率折扣"><el-input-number v-model="form.efficiency_discount" :min="0" :max="2" :precision="2" :step="0.05" /></el-form-item></el-col>
         </el-row>
         <el-form-item label="备注"><el-input v-model="form.remark" /></el-form-item>
       </el-form>
@@ -103,12 +106,12 @@ async function fetchData() {
 }
 
 const dialogVisible = ref(false); const originalRow = ref(null)
-const form = reactive({ year: 2026, month: 5, available_days: 22, work_hours: 8, remark: '' })
+const form = reactive({ year: 2026, month: 5, available_days: 22, work_hours: 8, efficiency_discount: 1.0, remark: '' })
 const formRef = ref(null)
 
 function openCreate() { resetForm(); dialogVisible.value = true }
-function newVersion(row) { originalRow.value = row; Object.assign(form, { year: row.year, month: row.month, available_days: row.available_days, work_hours: row.work_hours, remark: row.remark }); dialogVisible.value = true }
-function resetForm() { originalRow.value = null; Object.assign(form, { year: 2026, month: 5, available_days: 22, work_hours: 8, remark: '' }) }
+function newVersion(row) { originalRow.value = row; Object.assign(form, { year: row.year, month: row.month, available_days: row.available_days, work_hours: row.work_hours, efficiency_discount: row.efficiency_discount ?? 1.0, remark: row.remark }); dialogVisible.value = true }
+function resetForm() { originalRow.value = null; Object.assign(form, { year: 2026, month: 5, available_days: 22, work_hours: 8, efficiency_discount: 1.0, remark: '' }) }
 
 async function handleSubmit() {
   const payload = { ...form }
@@ -160,8 +163,8 @@ async function onFileChange(e) {
 }
 
 function downloadTemplate() {
-  const headers = ['年份', '月份', '可用天数', '日工作小时', '备注']
-  const sample = [2026, 5, 22, 8, '']
+  const headers = ['年份', '月份', '可用天数', '日工作小时', '效率折扣', '备注']
+  const sample = [2026, 5, 22, 8, 1, '']
   const ws = XLSX.utils.aoa_to_sheet([headers, sample])
   ws['!cols'] = headers.map(() => ({ wch: 14 }))
   const wb = XLSX.utils.book_new()

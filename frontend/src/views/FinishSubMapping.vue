@@ -37,7 +37,7 @@
         <template #default="{row}"><el-tag :type="row.status===1?'success':'info'">{{row.status===1?'可用':'不可用'}}</el-tag></template>
       </el-table-column>
       <el-table-column prop="created_at" label="创建时间" width="160" align="center" />
-      <el-table-column label="操作" width="150" align="center">
+      <el-table-column label="操作" width="130" align="center">
         <template #default="{row}">
           <el-button size="small" text type="primary" @click="openDialog(row)">编辑</el-button>
           <el-button size="small" text type="danger" @click="handleDelete(row.id)">删除</el-button>

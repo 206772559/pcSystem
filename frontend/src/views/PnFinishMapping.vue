@@ -46,16 +46,16 @@
 
     <el-table :data="list" border stripe v-loading="loading" @selection-change="onSelectionChange" max-height="calc(100vh - 310px)">
       <el-table-column type="selection" width="45" align="center" />
-      <el-table-column prop="customer_pn" label="客户PN" width="150" align="center" />
+      <el-table-column prop="customer_pn" label="客户PN" width="170" align="center" />
       <el-table-column prop="finish_material" label="内部成品料号" width="150" align="center" />
-      <el-table-column prop="customer" label="客户" width="120" align="center" />
-      <el-table-column prop="project" label="项目" width="120" align="center" />
+      <el-table-column prop="customer" label="客户" width="100" align="center" />
+      <el-table-column prop="project" label="项目" width="100" align="center" />
       <el-table-column prop="model" label="型号" width="120" align="center" />
       <el-table-column label="状态" width="80" align="center">
         <template #default="{row}"><el-tag :type="row.status===1?'success':'info'">{{row.status===1?'生效':'失效'}}</el-tag></template>
       </el-table-column>
       <el-table-column prop="created_at" label="创建时间" width="160" align="center" />
-      <el-table-column label="操作" width="150" align="center">
+      <el-table-column label="操作" width="130" align="center">
         <template #default="{row}">
           <el-button size="small" text type="primary" @click="openDialog(row)">编辑</el-button>
           <el-button size="small" text type="danger" @click="handleDelete(row.id)">删除</el-button>

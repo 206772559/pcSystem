@@ -55,14 +55,14 @@
 
     <el-table :data="list" border stripe v-loading="loading" :span-method="spanMethod"
       max-height="calc(100vh - 240px)">
-      <el-table-column prop="project_team" label="项目组" width="100" fixed="left" align="center" />
-      <el-table-column prop="customer" label="客户" width="100" fixed="left" align="center" />
-      <el-table-column prop="project" label="项目" width="100" fixed="left" align="center" />
-      <el-table-column prop="model" label="型号" width="100" fixed="left" align="center" />
+      <el-table-column prop="project_team" label="项目组" width="75" fixed="left" align="center" />
+      <el-table-column prop="customer" label="客户" width="75" fixed="left" align="center" />
+      <el-table-column prop="project" label="项目" width="75" fixed="left" align="center" />
+      <el-table-column prop="model" label="型号" width="90" fixed="left" align="center" />
       <el-table-column prop="customer_pn" label="客户PN" width="130" fixed="left" align="center" />
-      <el-table-column prop="material_no" label="料号" width="140" align="center" />
-      <el-table-column prop="work_stage" label="工段" width="100" align="center" />
-      <el-table-column label="适用线体(人力 | UPH)" min-width="320" align="center">
+      <el-table-column prop="material_no" label="料号" width="130" align="center" />
+      <el-table-column prop="work_stage" label="工段" width="70" align="center" />
+      <el-table-column label="适用线体(人力 | UPH)" min-width="280" align="center">
         <template #default="{row}">
           <div v-for="(part, i) in (row.lines || '').split(', ')" :key="i">{{ part }}</div>
         </template>

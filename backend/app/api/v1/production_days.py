@@ -15,6 +15,7 @@ def _serialize(i):
     return {
         "id": i.id, "year": i.year, "month": i.month,
         "available_days": i.available_days, "work_hours": i.work_hours,
+        "efficiency_discount": getattr(i, "efficiency_discount", 1.0),
         "version": i.version, "version_status": i.version_status,
         "creator": i.creator, "remark": i.remark,
         "created_at": i.created_at.isoformat() if i.created_at else None,
@@ -66,6 +67,7 @@ def create_production_day(req: ProductionDayCreate, db: Session = Depends(get_db
     pd = ProductionDay(
         year=req.year, month=req.month,
         available_days=req.available_days, work_hours=req.work_hours,
+        efficiency_discount=req.efficiency_discount,
         version=version, version_status=1, creator=current_user.real_name,
         remark=req.remark,
     )
@@ -87,6 +89,7 @@ def new_version(pd_id: int, req: ProductionDayCreate, db: Session = Depends(get_
     new_pd = ProductionDay(
         year=req.year, month=req.month,
         available_days=req.available_days, work_hours=req.work_hours,
+        efficiency_discount=req.efficiency_discount,
         version=version, version_status=1, creator=current_user.real_name,
         remark=req.remark,
     )
@@ -113,6 +116,7 @@ def restore_production_day(pd_id: int, db: Session = Depends(get_db),
     restored = ProductionDay(
         year=archived.year, month=archived.month,
         available_days=archived.available_days, work_hours=archived.work_hours,
+        efficiency_discount=getattr(archived, "efficiency_discount", 1.0),
         version=archived.version, version_status=1,
         creator=current_user.real_name, remark=f"从{archived.version}回溯",
     )
@@ -161,6 +165,7 @@ def upload_production_days(file: UploadFile = File(...), db: Session = Depends(g
         "year": ["年份","年","year"], "month": ["月份","月","month"],
         "available_days": ["可用天数","available_days","工作日"],
         "work_hours": ["工作小时","work_hours","日工作小时"],
+        "efficiency_discount": ["效率折扣","efficiency_discount","效率"],
         "remark": ["备注","remark"],
     }
     col_map = {}
@@ -188,6 +193,7 @@ def upload_production_days(file: UploadFile = File(...), db: Session = Depends(g
             item["month"] = int(float(item["month"]))
             item["available_days"] = int(float(item.get("available_days", 22)))
             item["work_hours"] = float(item.get("work_hours", 8) or 8)
+            item["efficiency_discount"] = float(item.get("efficiency_discount", 1.0) or 1.0)
         except (ValueError, TypeError):
             continue
         data.append(item)
@@ -205,12 +211,14 @@ def upload_production_days(file: UploadFile = File(...), db: Session = Depends(g
         if existing:
             existing.available_days = item["available_days"]
             existing.work_hours = item["work_hours"]
+            existing.efficiency_discount = item.get("efficiency_discount", 1.0)
             existing.remark = item.get("remark", "") or existing.remark
         else:
             version = generate_version("PD")
             db.add(ProductionDay(
                 year=item["year"], month=item["month"],
                 available_days=item["available_days"], work_hours=item["work_hours"],
+                efficiency_discount=item.get("efficiency_discount", 1.0),
                 version=version, version_status=1, creator=current_user.real_name,
                 remark=item.get("remark", ""),
             ))
